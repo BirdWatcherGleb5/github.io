@@ -1,0 +1,379 @@
+<!DOCTYPE <html>
+<html>
+
+<head>
+    <title>BirderG's personal website</title>
+    <meta charset="utf-8">
+    <meta name="description" content="BirderG's personal website! Hello and welcome!">
+    <style>
+
+        @font-face {
+  font-family: "LCD";
+  src: url("lucida.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+        body {
+            font-family: 'LCD';
+            font-size: 14px;
+            color: rgb(0, 102, 85);
+            background-color: rgb(208, 208, 208);
+            margin: 0px;
+            padding-left: 270px;
+            padding-right: 270px;
+            padding-top: 40px;
+        }
+
+        .bg-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: url('nebo2.jpg') no-repeat center center;
+            background-size: cover;
+            filter: saturate(250%);
+        }
+
+        .container,
+        .container2 {
+            position: relative;
+            overflow: hidden;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.625);
+            box-shadow: 10px 10px 15px rgba(0, 0, 0, 0.2), inset 0 0 10px rgba(255, 255, 255, 0.685);
+            padding-left: 50px;
+            padding-right: 50px;
+            padding-bottom: 50px;
+            margin-bottom: 40px;
+        }
+
+        .container {
+            background: linear-gradient(to bottom, #006B04 0%, #8FF600 95%);
+        }
+
+        .container2 {
+            background: linear-gradient(to bottom, #008291 0%, #15f0e1 100%);
+            padding-top: 20px;
+        }
+
+        .container::before,
+        .container2::before {
+            content: "";
+            position: absolute;
+            top: -45%;
+            left: -20%;
+            width: 140%;
+            height: 95%;
+            border-radius: 50%;
+            background: linear-gradient(to bottom, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.15) 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container>*,
+        .container2>* {
+            position: relative;
+            z-index: 2;
+        }
+
+
+        #merp {
+            color: rgb(255, 255, 255);
+            font-size: 20px;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            font-weight: 700;
+            text-shadow: 0px 0px 4px rgba(0, 0, 0, 0.251);
+        }
+
+        .panties {
+            color: brown;
+            margin: 0 auto;
+        }
+
+        .HHer {
+            font-size: 96px;
+            font-weight: 500;
+            color: rgb(238, 255, 253);
+            text-align: center;
+            text-shadow: 0px 0px 10px rgb(255, 255, 255);
+        }
+
+        aside {
+            width: 220px;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 40px 20px;
+            position: fixed;
+            color: black;
+            top: 0;
+            left: 0;
+            box-sizing: border-box;
+            backdrop-filter: blur(5px);
+            border-radius: 0px 60px 60px 0px;
+            box-shadow: 10px 0px 15px rgba(0, 0, 0, 0.082);
+            box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.685);
+        }
+
+        .right-aside {
+            width: 220px;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 40px 20px;
+            position: fixed;
+            color: black;
+            top: 0;
+            box-sizing: border-box;
+            left: auto;
+            right: 0;
+            backdrop-filter: blur(5px);
+            border-radius: 60px 0px 0px 60px;
+            box-shadow: -10px 0px 15px rgba(0, 0, 0, 0.082);
+            box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.685);
+        }
+
+        .aside-headers {
+            color: rgb(255, 255, 255);
+            font-style: italic;
+            text-shadow: 0px 0px 3px rgb(255, 255, 255);
+        }
+
+        .aside-headersB {
+            color: rgb(255, 255, 255);
+            font-style: italic;
+            text-shadow: 0px 0px 3px rgb(255, 255, 255);
+            padding-right: 19px;
+        }
+
+        .imgt {
+            display: block;
+            float: right;
+        }
+
+        h2 {
+            color: white;
+            text-shadow: 0 0 3px rgba(77, 77, 77, 0.685);
+        }
+
+        #photos {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+            padding-left: 350px;
+            padding-right: 350px;
+        }
+
+        .photo-link {
+            display: block;
+            aspect-ratio: 1 / 1;
+            background-color: rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+        }
+
+        .photo-link img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .button {
+            background: linear-gradient(to bottom, rgb(255, 255, 255) 0%, rgb(204, 204, 204) 50%, rgb(169, 169, 169) 50%, rgb(204, 203, 203) 100%);
+            color: rgb(255, 255, 255);
+            text-shadow: 2px 2px 1px rgba(45, 44, 44, 0.5);
+            border-color: rgb(255, 255, 255);
+            font-size: 24pt;
+            padding-left: 30px;
+            padding-right: 30px;
+            box-shadow: 0px 5px 5px rgba(0, 0, 0, 0.26);
+            text-decoration: none;
+        }
+
+        .news_container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.184);
+            box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.188), inset 0 0 15px rgba(25, 0, 0, 0.095);
+            padding-left: 10px;
+            padding-right: 10px;
+            padding-bottom: 10px;
+            padding-top: 10px;
+            margin-bottom: 20px;
+            background: linear-gradient(to top,
+                    #74D5D2 0%,
+                    #239898 6%,
+                    #198683 13%,
+                    #0E756F 50%,
+                    #2F8B87 50%,
+                    #51A19E 94%,
+                    #99C8C6 100%);
+
+        }
+
+        h3 {
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            color: aliceblue;
+            font-weight: 50;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-layer"></div>
+
+    <aside>
+        <center>
+            <h2 class="aside-headersb">Last news</h2>
+            <div class="news_container">
+                <h3>Web-site updated (finally, without AI) (16.10.26)</h3>
+                <p></p>
+            </div>
+            <!--#include virtual="/cgi-bin/counter/" -->
+            <img src="/cgi-bin/counter/?type=img" alt="counter" title="Hosts today, hosts this month" border="0">
+            <!--#include virtual="/cgi-bin/like/codeblock" -->
+        </center>
+    </aside>
+    <div class="container">
+        <h1 class="HHer">Welcome!</h1>
+        <center>
+            <a class="button" href="index.html" name="home" style="border-radius: 100px 0px 0px 100px;">Home</a>
+            <a class="button" href="articles.html" name="arti">Articles</a>
+            <a class="button" href="portfolio.html" name="port">Portfolio</a>
+            <a class="button" href="gallery.html" name="port">Gallery</a>
+            <a class="button" href="contacts.html" name="cont" style="border-radius: 0px 100px 100px 0px;">Contacts</a>
+
+        </center>
+        <br>
+        <img src="http://zefirka.club/uploads/posts/2023-01/1672778342_16-zefirka-club-p-sinitsa-na-prozrachnom-fone-19.png"
+            width="320" height="320" alt="Blue tit" class="imgt">
+        <h2><em id="emO">Personal website about:</em></h2>
+        <div id="Merp">
+            <ul>
+                <li>
+                    Electronics
+                </li>
+                <li>
+                    Ecology
+                </li>
+                <li>
+                    Low-voltage systems
+                </li>
+                <li>
+                    Design
+                </li>
+                <li>
+                    IT
+                </li>
+                <li>
+                    Amateur radio
+                </li>
+                <li>
+                    Photography
+                </li>
+                <li>
+                    Meteorology
+                </li>
+            </ul>
+        </div>
+
+        <p class="panties"> <strong>Website in development, please be patient</strong> </p>
+        <q>First time making Websites <cite>without AI</cite>...</q>
+    </div>
+
+    <div class="container2">
+        <h2>Photos</h2>
+        <div id="photos">
+            <a href="#" class="photo-link">
+                <img src="https://raw.githubusercontent.com/BirdWatcherGleb5/BirderG/bf8ceb78ab4e27128ef1274dfb90babc3b6b1670/DSC00087.JPG"
+                    alt="Îïèñàíèå">
+            </a>
+            <a href="#" class="photo-link">
+                <img src="https://raw.githubusercontent.com/BirdWatcherGleb5/BirderG/bf8ceb78ab4e27128ef1274dfb90babc3b6b1670/DSC00124.JPG"
+                    alt="Îïèñàíèå">
+            </a>
+            <a href="#" class="photo-link">
+                <img src="https://raw.githubusercontent.com/BirdWatcherGleb5/BirderG/bf8ceb78ab4e27128ef1274dfb90babc3b6b1670/DSC00125.JPG"
+                    alt="Îïèñàíèå">
+            </a>
+            <a href="#" class="photo-link">
+                <img src="https://raw.githubusercontent.com/BirdWatcherGleb5/BirderG/bf8ceb78ab4e27128ef1274dfb90babc3b6b1670/DSC00142.JPG"
+                    alt="Îïèñàíèå">
+            </a>
+            <a href="#" class="photo-link">
+                <img src="https://raw.githubusercontent.com/BirdWatcherGleb5/BirderG/bf8ceb78ab4e27128ef1274dfb90babc3b6b1670/DSC00166.JPG"
+                    alt="Îïèñàíèå">
+            </a>
+            <a href="#" class="photo-link">
+                <img src="https://raw.githubusercontent.com/BirdWatcherGleb5/BirderG/bf8ceb78ab4e27128ef1274dfb90babc3b6b1670/DSC00762.JPG"
+                    alt="Îïèñàíèå">
+            </a>
+            <a href="#" class="photo-link">
+                <img src="https://raw.githubusercontent.com/BirdWatcherGleb5/BirderG/bf8ceb78ab4e27128ef1274dfb90babc3b6b1670/DSC00798.JPG"
+                    alt="Îïèñàíèå">
+            </a>
+            <a href="#" class="photo-link">
+                <img src="https://raw.githubusercontent.com/BirdWatcherGleb5/BirderG/refs/heads/main/DSC01097.JPG"
+                    alt="Îïèñàíèå">
+            </a>
+            <a href="#" class="photo-link">
+                <img src="https://github.com/BirdWatcherGleb5/BirderG/blob/main/DSC01073.JPG?raw=true" alt="Îïèñàíèå">
+            </a>
+            <a href="#" class="photo-link">
+                <img src="https://github.com/BirdWatcherGleb5/BirderG/blob/main/DSC01063.JPG?raw=true" alt="Îïèñàíèå">
+            </a>
+            <a href="#" class="photo-link">
+                <img src="https://github.com/BirdWatcherGleb5/BirderG/blob/main/DSC01044.JPG?raw=true" alt="Îïèñàíèå">
+            </a>
+            <a href="#" class="photo-link">
+                <img src="https://github.com/BirdWatcherGleb5/BirderG/blob/main/DSC01024.JPG?raw=true" alt="Îïèñàíèå">
+            </a>
+            <a href="#" class="photo-link">
+                <img src="https://github.com/BirdWatcherGleb5/BirderG/blob/main/DSC01023.JPG?raw=true" alt="Îïèñàíèå">
+            </a>
+            <a href="#" class="photo-link">
+                <img src="https://github.com/BirdWatcherGleb5/BirderG/blob/main/DSC00994.JPG?raw=true" alt="Îïèñàíèå">
+            </a>
+            <a href="#" class="photo-link">
+                <img src="https://github.com/BirdWatcherGleb5/BirderG/blob/main/DSC00942.JPG?raw=true" alt="Îïèñàíèå">
+            </a>
+            <a href="#" class="photo-link">
+                <img src="https://github.com/BirdWatcherGleb5/BirderG/blob/main/DSC01086.JPG?raw=true" alt="Îïèñàíèå">
+            </a>
+        </div>
+        <p style="color: white; text-shadow: 0px 0px 5px rgba(0, 0, 0, 0.658);">Camera: Sony DSC-HX300</p>
+    </div>
+
+    <div class="container2">
+        <h2>Banners, good websites..</h2>
+        <a href="http://myslivets.com" title="Daniel Myslivets" target="_blank" rel="noopener noreferrer"> <img
+                src="http://myslivets.com/img/button.png" alt="Daniel Myslivets" width="88" height="31"> </a>
+        <a href="//web1.0hosting.net" title="Web1.0 Hosting" target="_blank"> <img src="//web1.0hosting.net/b.gif"
+                alt="Web1.0 Hosting"></a>
+        <p><a href="http://www.htmldog.com"><img src="http://www.htmldog.com/badge3.gif"
+                    alt="HTML Dog - HTML, CSS, and JavaScript tutorials, references, and articles"></a></p>
+    </div>
+
+
+    <aside class="right-aside">
+        <center>
+            <h2 class="aside-headers">Solar activity</h2>
+            <center>
+                <a href="https://www.hamqsl.com/solar.html"
+                    title="Click to add Solar-Terrestrial Data to your website!"><img
+                        src="https://www.hamqsl.com/solarn0nbh.php"></a>
+            </center>
+        </center>
+    </aside>
+
+
+</body>
+
+</html>
